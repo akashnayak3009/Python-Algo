@@ -626,4 +626,29 @@ def countCommon(left, right):
     return count
 
 
+# Definition for singly-linked list.
+class ListNode:
+   def __init__(self, x):
+       self.val = x
+       self.next = None
 
+class Solution:
+    # @param A : head node of linked list
+    # @return the head node in the linked list
+    def solve(self, A):
+        freq={}
+        curr = A
+        temp = A
+
+        while temp:
+
+            freq[temp] = freq.get(temp,0) + 1
+
+            if freq.get(temp,0) >=2:
+                curr.next = None
+                break
+
+            curr = temp
+            temp = temp.next
+
+        return A
