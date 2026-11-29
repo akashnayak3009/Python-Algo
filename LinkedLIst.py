@@ -652,3 +652,54 @@ class Solution:
             temp = temp.next
 
         return A
+
+
+
+class ListNode:
+    def __init__(self,x):
+        self.val=x
+        self.right=None
+        self.down=None
+
+# @param root: ListNode
+# @return ListNode
+def flatten(root):
+
+    if root is None or root.right is None:
+        return root
+
+    temp = root
+    curr = root.right
+
+    while curr:
+
+        next_head = curr.right
+
+        dummy = ListNode(-1)
+        tail = dummy
+
+        temp1 = temp
+        temp2 = curr
+
+        while temp1 and temp2:
+
+            if temp1.val <= temp2.val:
+                tail.down = temp1
+                temp1 = temp1.down
+            else:
+                tail.down = temp2
+                temp2 = temp2.down
+            
+            tail = tail.down
+
+        if temp1 is not None:
+            tail.down = temp1
+        if temp2 is not None:
+            tail.down = temp2
+
+        curr = next_head
+
+    return temp
+
+
+        
