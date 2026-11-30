@@ -702,4 +702,129 @@ def flatten(root):
     return temp
 
 
+    
+class ListNode:
+    def __init__(self, key, value):
+        self.prev = None
+        self.next = None
+        self.val = value
+        self.key = key
+
+
+class LRUCache:
+
+    def __init__(self, capacity):
+
+        self.capacity = capacity
+
+        # HashMap
+        self.cache = {}
+
+        # Dummy nodes
+        self.head = ListNode(0, 0)
+        self.tail = ListNode(0, 0)
+
+        self.head.next = self.tail
+        self.tail.prev = self.head
+
+    # Get operation
+    def get(self, key):
+
+        if key not in self.cache:
+            return -1
+
+        node = self.cache[key]
+
+        self.move_front(node)
+
+        return node.val
+
+    # Set operation
+    def set(self, key, value):
+
+        if key in self.cache:
+
+            node = self.cache[key]
+            node.val = value
+
+            self.move_front(node)
+
+        else:
+
+            node = ListNode(key, value)
+
+            self.cache[key] = node
+
+            self.add_front(node)
+
+        # Check capacity
+        if len(self.cache) > self.capacity:
+
+            lru = self.tail.prev
+
+            self.remove(lru)
+
+            del self.cache[lru.key]
+
+    # Remove a node
+    def remove(self, node):
+
+        prev_node = node.prev
+        next_node = node.next
+
+        prev_node.next = next_node
+        next_node.prev = prev_node
+
+    # Add node at front
+    def add_front(self, node):
+
+        node.prev = self.head
+        node.next = self.head.next
+
+        self.head.next.prev = node
+        self.head.next = node
+
+    # Move node to front
+    def move_front(self, node):
+
+        self.remove(node)
+        self.add_front(node)
+# Definition for singly-linked list.
+class ListNode:
+	def __init__(self, x):
+		self.val = x
+		self.next = None
+
+class Solution:
+	# @param A : head node of linked list
+	# @param B : integer
+	# @return the head node in the linked list
+	def partition(self, A, B):
+
+        temp = A
+
+        small_dummy = ListNode(-1)
+        large_dummy = ListNode(-1)
+
+        small = small_dummy
+        large = large_dummy
+
+        while temp:
+
+            if temp.val < B:
+                small.next = temp
+                small = small.next
+
+            else:
+                large.next = temp
+                large = large.next
+
+            temp = temp.next
+
+        large.next = None
+        small.next = large_dummy.next
+
+        return small_dummy.next
+
+
         
