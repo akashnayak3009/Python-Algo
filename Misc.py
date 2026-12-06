@@ -175,3 +175,92 @@ class Solution:
                 ans %= MOD
 
         return ans
+
+
+
+class Solution:
+    # @param A : integer
+    # @return a list of integers
+    def solve(self, A):
+
+        is_prime = [True] * (A+1)
+
+        is_prime[0] = False
+        is_prime[1] = False
+
+        i = 2
+
+        while i * i <= A:
+
+            if is_prime[i]:
+
+                for j in range(i*i, A+1, i):
+                    is_prime[j] = False
+
+            i +=1
+
+        result = []
+
+        for i in range(2, A+1):
+            if is_prime[i]:
+                result.append(i)
+        
+        return result
+
+
+class Solution:
+    # @param A : integer
+    # @param B : integer
+    # @param C : integer
+    # @return an integer
+    def solve(self, A, B, C):
+
+        if B > A:
+            return 0
+
+        numerator = 1
+        denominator = 1
+
+        for i in range(1, B+1):
+
+            denominator *= i
+
+            numerator *= A-i+1
+
+
+        result = numerator // denominator
+
+        return result % C
+class Solution:
+	# @param A : integer
+	# @return a list of integers
+	def primesum(self, A):
+        result = []
+
+        i = 2 
+
+        is_prime = [True] * (A+1)
+
+        is_prime[0] = False
+        is_prime[1] = False
+
+        while i * i <= A:
+
+            if is_prime[i]:
+
+                for j in range(i*i, A+1, i):
+                    is_prime[j] = False
+
+            i +=1
+
+        freq = {}
+        for k in range(2, A + 1):
+
+            if is_prime[k]:
+                l = A - k
+                if is_prime[l]:
+                    if k + l  == A:
+                        return [k, l]
+                        
+        return []
+         
