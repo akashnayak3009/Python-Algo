@@ -240,10 +240,8 @@ class Solution:
         i = 2 
 
         is_prime = [True] * (A+1)
-
         is_prime[0] = False
         is_prime[1] = False
-
         while i * i <= A:
 
             if is_prime[i]:
@@ -264,3 +262,51 @@ class Solution:
                         
         return []
          
+class Solution:
+    # @param A : integer
+    # @return an integer
+    def solve(self, A):
+        
+        i = 0 
+        count = 0
+
+        while i <= A:
+
+            num = i
+
+            while num >=1:
+
+                r = num % 10
+                if r == 1:
+                    count +=1
+                num = num // 10
+
+            i += 1
+
+        return count
+
+
+class Solution:
+      # @param A : integer
+    # @return an integer
+    def solve(self, A):
+        
+        factor = 1
+        count = 0
+
+        while factor <= A:
+
+            lower = A % factor 
+            digit = (A // factor) % 10
+            higher = A // (factor * 10)
+
+            if digit == 0:
+                count += higher * factor
+            elif digit == 1:
+                count += higher *factor + lower + 1
+            else:
+                count += (higher +1) * factor
+
+            factor *= 10
+
+        return count
