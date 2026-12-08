@@ -310,3 +310,161 @@ class Solution:
             factor *= 10
 
         return count
+
+
+
+class Solution:
+    # @param A : list of integers
+    # @param B : integer
+    # @return an integer
+    def solve(self, A, B):
+        l = 0
+        r = len(A) -1
+
+        count = 0
+
+        while l < r:
+
+            current_sum = A[l] + A[r]
+
+            if current_sum == B:
+
+                if A[l] == A[r]:
+                    n = r - l +1
+
+                    count += (n*(n-1))//2
+                    break
+
+                left_count = 1
+
+                while l + 1 < r and A[l] == A[l+1]:
+                    left_count +=1
+                    l +=1
+                
+                right_count = 1
+                while r - 1 > l and A[r] == A[r-1]:
+                    right_count +=1
+                    r -= 1
+
+                count += left_count * right_count
+                
+                l += 1
+                r -= 1
+                
+                
+
+            elif current_sum > B:
+                r -= 1
+
+            else:
+                l +=1
+
+        return count % (10**9+7)
+
+
+class Solution:
+    # @param A : integer
+    # @param B : list of integers
+    # @return an integer
+    def solve(self, A, B):
+
+        b = sorted(B)
+        l = 0
+        r = len(B) - 1
+
+        while l < r:
+            curr_sum = b[l] + b[r]
+
+            if curr_sum == A:
+                return 1
+
+            elif curr_sum > A:
+                r -= 1
+            elif curr_sum < A:
+                l +=1
+
+        return 0
+class Solution:
+    # @param A : list of integers
+    # @return a list of integers
+    def solve(self, A):
+        result = []
+
+        for num in A:
+            result.append(count_divisiors(num))
+        return result
+
+
+def count_divisiors(n):
+    count = 0
+    for i in range(1, n+1):
+        if n % i == 0:
+            count +=1 
+    return count
+
+
+class Solution:
+    # @param A : list of integers
+    # @return a list of integers
+    def solve(self, A):
+        result = []
+
+        for num in A:
+            result.append(count_divisiors(num))
+        return result
+
+
+def count_divisiors(n):
+    count = 0
+    i = 1
+    while i * i <= n:
+        if n % i == 0:
+            if n == i * i:
+                count +=1
+            else:
+                count +=2
+        i += 1
+    return count
+
+
+
+
+class Solution:
+    # @param A : list of integers
+    # @return a list of integers
+    def solve(self, A):
+        max_num = max(A)
+
+        count_divisors = [0] * (max_num + 1 )
+
+        for i in range(1, max_num +1 ):
+            for j in range(i, max_num +1, i):
+                count_divisors[j] += 1
+
+        result = []
+        for num in A:
+            result.append(count_divisors[num])
+
+        return result
+class Solution:
+    # @param A : integer
+    # @return a list of list of integers
+    def solve(self, A):
+
+        result = [[0] * (A) for _ in range(A)]
+
+
+        for i in range(A):
+            for j in range(min(i,A) + 1):
+
+                if j == 0 or i == j:
+                    result[i][j] = 1
+
+                else:
+
+                    result[i][j] = (
+                        result[i-1][j-1] +
+                        result[i-1][j]
+                    ) % (10**9 + 7)
+
+        return result
