@@ -468,3 +468,82 @@ class Solution:
                     ) % (10**9 + 7)
 
         return result
+class Solution:
+	# @param A : list of integers
+	# @param B : integer
+	# @return an integer
+	def threeSumClosest(self, A, B):
+
+        A.sort()
+
+        s1 = sum(A[:3])
+
+        if s1 == B:
+            return B
+
+        nearest = s1
+
+        for i in range(len(A) - 2):
+            left = i + 1
+            right = len(A) - 1
+
+            while left < right:
+
+                curr_sum = A[i] + A[left] + A[right]
+
+                if abs(nearest - B) > abs(curr_sum - B):
+                    nearest = curr_sum
+
+                if curr_sum == B:
+                    return B
+                elif curr_sum < B:
+                    left +=1
+                elif curr_sum > B:
+                    right -=1
+            
+
+        return nearest
+class Solution:
+    # @param A : integer
+    # @return an integer
+    # def solve(self, A):
+
+    #     count = 0
+    #     curr_sum = 0
+    #     prev_sum = 1
+
+    #     for i in range(1, A+1):
+
+    #         curr_sum += i
+        
+    #         while curr_sum > A:
+    #             curr_sum -= prev_sum
+    #             prev_sum += 1
+
+    #         if curr_sum == A or i == A:
+    #             count +=1
+
+
+    #     return count 
+    def solve(self, A):
+        count = 0 
+        i = 1
+
+        while i * i <= A:
+
+            if A % i == 0:
+
+                if i % 2 == 1:
+                    count += 1
+
+                other = A // i
+
+                if other != i and other % 2 == 1:
+                    count +=1
+
+
+            i +=1
+
+        return count
+
+        
