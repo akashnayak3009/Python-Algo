@@ -546,4 +546,73 @@ class Solution:
 
         return count
 
-        
+class Solution:
+    # @param A : list of integers
+    # @param B : list of integers
+    # @param C : integer
+    # @return a list of integers
+    def solve(self, A, B, C):
+
+        nearest = float("inf")
+        r = None
+        l = None
+
+        for i in range(len(A)):
+            for j in range(len(B)):
+
+                curr_sum = A[i] + B[j]
+
+                if curr_sum == C:
+                    return [A[i], B[j]]
+
+                if abs(nearest - C) > abs(curr_sum - C):
+                    nearest = curr_sum
+                    c = r
+                    d = l
+                    r = A[i]
+                    l = B[j]
+
+                    
+
+        return [r,l]
+
+
+
+class Solution:
+    # @param A : list of integers
+    # @param B : list of integers
+    # @param C : integer
+    # @return a list of integers
+    def solve(self, A, B, C):
+
+        nearest = float("inf")
+        best_i = float("inf")
+        best_j = float("inf")
+
+        left = 0
+        right = len(B) - 1
+
+        while left < len(A) and right >= 0:
+
+            curr_sum = A[left] + B[right]
+
+            if curr_sum == C:
+                return [A[left], B[right]]
+
+            diff = abs(curr_sum - C)
+
+            if (diff < nearest or
+                (diff == nearest and left < best_i) or
+                (diff == nearest and left == best_i and right < best_j)):
+
+                nearest = diff
+                best_i = left
+                best_j = right
+
+            if curr_sum > C:
+                right -= 1
+
+            elif curr_sum < C:
+                left += 1
+
+        return [A[best_i], B[best_j]]
