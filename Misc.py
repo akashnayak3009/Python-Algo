@@ -616,3 +616,158 @@ class Solution:
                 left += 1
 
         return [A[best_i], B[best_j]]
+
+
+
+
+class Solution:
+    # @param A : integer
+    # @return an integer
+    def solve(self, A):
+        isPrime = [True] * (A + 1)
+
+        isPrime[0] = False
+        isPrime[1] = False
+        i = 2
+
+        while i * i <= A:
+            if isPrime[i]:
+                for j in range(i * i, A + 1, i):
+                    isPrime[j] = False
+            i += 1
+
+        count = 0
+        new_result = [0] * (A + 1)
+        new_result[0] = 0
+        new_result[1] = 0
+
+        for k in range(2, A + 1):
+            if isPrime[k]:
+                for n in range(k, A + 1, k):
+                    new_result[n] += 1
+
+        for m in range(2, A + 1):
+            if new_result[m] == 2:
+                count += 1
+
+        return count
+
+class Solution:
+    # @param A : list of integers
+    # @param B : integer
+    # @return an integer
+    def solve(self, A, B):
+        count = 0
+        left = 0
+        right = len(A) - 1
+
+        while left < right:
+            multiply = A[left] * A[right]
+
+            if multiply < B:
+                count += (abs(right - left) * 2)
+                left += 1
+            elif multiply >= B:
+                right -= 1
+
+        for num in A:
+            if num * num < B:
+                count += 1
+
+        return count % (10 ** 9 + 7)
+
+
+class Solution:
+	# @param A : integer
+	# @return a strings
+	def convertToTitle(self, A):
+
+        result = ''
+        while A > 0:
+
+            A -= 1
+
+            remainder = A % 26
+
+            character = chr(ord("A") + remainder)
+
+            result += character
+
+            A = A // 26
+
+        return result[::-1]
+class Solution:
+	# @param A : string
+	# @return an integer
+	def findRank(self, A):
+        MOD = 10 ** 9 + 7
+
+        n = len(A)
+
+        fact = [1] * (n + 1)
+
+        for i in range(1,n+1):
+            fact[i] = (fact[i-1] * i) % MOD
+
+        rank = 1
+
+        for i in range(n):
+            count = 0
+            for j in range(i +1, n):
+                if A[i] > A[j]:
+                    count +=1
+
+            contribution = count * fact[n-i-1]
+
+            rank = (contribution + rank) % MOD
+
+
+        return rank
+
+class Solution:
+    # @param A : list of integers
+    # @param B : integer
+    # @return an integer
+
+    def solve(self, A, B):
+
+        A.sort()
+
+        left = 0
+        right = 1
+
+        count = 0
+        n = len(A)
+
+        while left < n and right < n:
+
+            # Both pointers must point to different indices
+            if left == right:
+                right += 1
+                continue
+
+            diff = A[right] - A[left]
+
+            if diff == B:
+
+                count += 1
+
+                left += 1
+                right += 1
+
+                # Skip duplicate values
+                while left < n and A[left] == A[left - 1]:
+                    left += 1
+
+                while right < n and A[right] == A[right - 1]:
+                    right += 1
+
+            elif diff < B:
+
+                right += 1
+
+            else:
+
+                left += 1
+
+        return count
