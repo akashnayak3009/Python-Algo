@@ -846,3 +846,33 @@ class Solution:
 
         return minimize
 
+class Solution:
+	# @param A : list of integers
+	# @param B : integer
+	# @return a list of integers
+	def maxone(self, A, B):
+
+        left = 0
+        zero_count = 0
+
+        best_length = 0
+        best_start = 0
+
+        for right in range(len(A)):
+            if A[right] == 0:
+                zero_count += 1
+
+
+            while zero_count > B:
+                if A[left] == 0:
+                    zero_count -= 1
+
+                left +=1
+
+            current_length = right - left + 1
+
+            if current_length > best_length:
+                best_length = current_length
+                best_start = left
+
+        return list(range(best_start, best_start + best_length))

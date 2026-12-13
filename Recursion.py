@@ -153,3 +153,38 @@ class Solution:
         hanoi(A, 1, 2, 3)
 
         return ans
+
+
+
+# ADVANCE RECURSION I.E BACKTRACKING
+
+class Solution:
+	# @param A : integer
+	# @return a list of strings
+	def generateParenthesis(self, A):
+        result = []
+
+        def backtrack(current,open_curent, close_current):
+
+            if len(current) == 2 *A:
+                result.append(current)
+                return
+
+            if open_curent < A:
+                backtrack(
+                    current + "(",
+                    open_curent+1,
+                    close_current
+                )
+
+            if close_current < open_curent:
+                backtrack(
+                    current + ")",
+                    open_curent,
+                    close_current +1
+                )
+
+        backtrack("",0,0)
+
+
+        return result 
