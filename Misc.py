@@ -771,3 +771,78 @@ class Solution:
                 left += 1
 
         return count
+class Solution:
+    # @param A : string
+    # @return an integer
+    def titleToNumber(self, A):
+        num = 0
+        digit = 0
+
+        for chr in A[::-1]:
+            char_num = ord(chr) - ord("A") + 1
+            num += (26 ** digit) * char_num
+            digit += 1
+
+        return num
+
+        class Solution:
+    # @param A : list of integers
+    # @param B : integer
+    # @return a list of integers
+    def solve(self, A, B):
+        left = 0
+        right = 0
+        sum = 0
+
+        while left < len(A) and right < len(A):
+
+            if A[right] == B:
+                return[A[right]]
+
+            if sum == B:
+                return A[left:right]
+
+            elif sum < B:
+                sum += A[right]
+                right += 1
+
+            elif sum > B:
+                sum -= A[left]
+                left += 1
+
+        return [-1]
+
+class Solution:
+	# @param A : tuple of integers
+	# @param B : tuple of integers
+	# @param C : tuple of integers
+	# @return an integer
+	def minimize(self, A, B, C):
+
+        minimize = float("inf")
+
+        i = 0
+        j = 0
+        k = 0
+
+        while i < len(A) and j < len(B) and k < len(C):
+
+            diff_A_C = abs(C[k] - A[i])
+            diff_B_C = abs(B[j] - C[k])
+            diff_A_B = abs(A[i] - B[j])
+
+            max_A_B_C = max(diff_A_B, diff_B_C, diff_A_C)
+
+            minimize = min(minimize, max_A_B_C)
+
+            min_All = min(A[i], B[j], C[k])
+
+            if min_All == A[i]:
+                i +=1
+            elif min_All == B[j]:
+                j +=1
+            elif min_All == C[k]:
+                k +=1
+
+        return minimize
+
