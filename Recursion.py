@@ -188,3 +188,109 @@ class Solution:
 
 
         return result 
+class Solution:
+	# @param A : list of integers
+	# @return a list of list of integers
+	def permute(self, A):
+
+        result = []
+        path = []
+        used = [False] * len(A)
+
+        def backtrack():
+
+            if len(path) == len(A):
+                result.append(path.copy())
+
+            for i in range(len(A)):
+
+                if used[i] == True:
+                    continue
+
+                path.append(A[i])
+                used[i] = True
+
+                backtrack()
+
+                path.pop()
+                used[i] = False
+
+        backtrack()
+
+        return result
+
+
+class Solution:
+    # @param A : list of integers
+	# @return a list of list of integers
+    def subsets(self, A):
+        results = []
+        path = []
+
+        def backtrack(index):
+
+            if index == len(A):
+                results.append(path.copy())
+                return
+
+            path.append(A[index])
+            backtrack(index + 1)
+            path.pop()
+            backtrack(index + 1)
+
+        backtrack(0)
+
+        return results
+
+
+
+
+class Solution:
+    # @param A : integer
+    # @param B : integer
+    # @return an integer
+    def solve(self, A, B):
+        row = ["0"]
+
+        def backtrack(index):
+            if (index + 1) == A:
+                return
+
+            path = []
+            chk = list(row[-1])
+
+            for j in range(len(chk)):
+                if chk[j] == "0":
+                    path.append("01")
+                elif chk[j] == "1":
+                    path.append("10")
+
+            row.append("".join(path))
+            backtrack(index + 1)
+
+        backtrack(0)
+
+        result = list(row[-1])
+        return int(result[B])
+
+class Solution:
+    # @param A : integer
+    # @param B : integer
+    # @return an integer
+    def solve(self, A, B):
+
+
+        def backtrack(row, index):
+
+            if row == 1:
+                return 0
+
+            parent = backtrack(row -1, index // 2)
+
+            if index % 2 == 0:
+                return parent
+            
+            return 1- parent
+
+        
+        return backtrack(A, B)
