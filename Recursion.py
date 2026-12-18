@@ -294,3 +294,32 @@ class Solution:
 
         
         return backtrack(A, B)
+
+        class Solution:
+    # @param A : list of integers
+    # @param B : integer
+    # @return an integer
+    def SubsetSum(self, A, B):
+
+        def backtrack(index, sum1):
+
+            if sum1 == B:
+                return 1
+
+            if index == len(A):
+                return 0
+
+            result = backtrack(index + 1, sum1 + A[index])
+
+            if result == 1:
+                return 1
+
+            result = backtrack(index + 1, sum1)
+
+            if result == 1:
+                return 1
+
+            return 0
+
+        return backtrack(0, 0)
+        
