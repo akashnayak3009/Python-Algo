@@ -596,3 +596,53 @@ def search_matrix(matrix, target):
 
 
 
+def solve(A, B):
+
+    n = len(A)
+
+    if n < 3:
+        return 
+    
+    A.sort()
+
+    def count_num(mid):
+
+        count = 0
+
+        for i in range(n):
+            j = i + 1
+            k = n - 1
+
+            while j < k:
+
+                total = A[i] + A[j] + A[k]
+
+                if total <= mid:
+                    count += k -j
+                    j += 1
+
+                else:
+                    k -=1
+        return count
+
+    low = A[0] + A[1] + A[2]
+    high = A[-1] + A[-2] + A[-3]
+
+    ans = high
+    while low <= high:
+        mid = low + (high - low ) // 2
+
+        count = count_num(mid)
+
+        if count >= B:
+            ans = mid
+            high = mid - 1
+        else:
+            low = mid + 1
+    return ans
+
+
+A = [1, 5, 7, 3, 2]
+B = 9
+
+print(solve(A,B))
