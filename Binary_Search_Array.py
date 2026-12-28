@@ -646,3 +646,50 @@ A = [1, 5, 7, 3, 2]
 B = 9
 
 print(solve(A,B))
+
+
+class Solution:
+    # @param A : list of list of integers
+    # @return an integer
+    def findMedian(self, A):
+        n = len(A)
+        m = len(A[0])
+
+        middle_ele_count = (n * m - 1) // 2 + 1
+
+        low = float("inf")
+        high = float("-inf")
+
+        for i in range(n):
+            low = min(low, A[i][0])
+            high = max(high, A[i][m - 1])
+
+        def count_num(mid):
+            count = 0
+
+            for i in range(n):
+                k = 0
+                j = len(A[i]) - 1
+
+                while j >= k:
+                    if mid >= A[i][k]:
+                        count += 1
+                        k += 1
+                    else:
+                        j -= 1
+
+            return count
+
+        ans = high
+
+        while low <= high:
+            mid = low + (high - low) // 2
+            count = count_num(mid)
+
+            if count >= middle_ele_count:
+                ans = mid
+                high = mid - 1
+            else:
+                low = mid + 1
+
+        return ans
