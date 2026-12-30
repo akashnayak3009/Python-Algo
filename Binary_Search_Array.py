@@ -692,6 +692,7 @@ class Solution:
             else:
                 low = mid + 1
 
+<<<<<<< HEAD
         return ans
 
 
@@ -778,3 +779,6 @@ class Solution:
         ans = findlca(A)
 
         return ans.val if ans else -1
+=======
+        return ans
+>>>>>>> cf5561de5526811cfbc24f77da3aeea149561175
