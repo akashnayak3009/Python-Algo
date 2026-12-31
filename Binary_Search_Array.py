@@ -781,4 +781,127 @@ class Solution:
         return ans.val if ans else -1
 =======
         return ans
->>>>>>> cf5561de5526811cfbc24f77da3aeea149561175
+# Definition for a  binary tree node
+# class TreeNode:
+#	def __init__(self, x):
+#		self.val = x
+#		self.left = None
+#		self.right = None
+
+class Solution:
+	# @param A : root node of tree
+	# @param B : integer
+	# @return an integer
+	def hasPathSum(self, A, B):
+
+        def recursion(root, sum1):
+
+            if root is None:
+                return 0
+            
+            sum1 += root.val
+
+            if root.left is None and root.right is None:
+                if sum1 == B:
+                    return 1
+                else:
+                    return 0
+
+    
+            left = recursion(root.left, sum1)
+            right = recursion(root.right, sum1)
+
+            return left or right
+
+
+        return recursion(A, 0)
+
+
+# Definition for a  binary tree node
+# class TreeNode:
+#    def __init__(self, x):
+#        self.val = x
+#        self.left = None
+#        self.right = None
+
+class Solution:
+    # @param A : root node of tree
+    # @param B : integer
+    # @param C : integer
+    # @return an integer
+    def solve(self, A, B, C):
+        root = A 
+
+        if root is None:
+            return -1
+
+        while root:
+
+            if B < root.val and C < root.val:
+                root = root.left
+            elif B > root.val and C > root.val:
+                root = root.right
+            else:
+                return root.val
+
+        return -1
+
+
+# Definition for a binary tree node
+# class TreeNode:
+#    def __init__(self, x):
+#        self.val = x
+#        self.left = None
+#        self.right = None
+
+class Solution:
+    # @param A : root node of tree
+    # @param B : integer
+    # @param C : integer
+    # @return an integer
+    def solve(self, A, B, C):
+
+        if A is None:
+            return -1
+
+        root = A
+
+        while root:
+            if B < root.val and C < root.val:
+                root = root.left
+            elif B > root.val and C > root.val:
+                root = root.right
+            else:
+                break
+
+        if root is None:
+            return -1
+
+        lca = root
+
+        count_b = 0
+        root = lca
+
+        while root and root.val != B:
+            if B < root.val:
+                root = root.left
+            else:
+                root = root.right
+
+            count_b += 1
+
+        if root is None:
+            return -1
+
+        root = lca
+        count_c = 0
+
+        while root and root.val != C:
+            if C < root.val:
+                root = root.left
+            else:
+                root = root.right
+
+            count_c += 1
+
+        return count_b + count_c
