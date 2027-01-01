@@ -905,3 +905,106 @@ class Solution:
             count_c += 1
 
         return count_b + count_c
+
+
+    # Definition for a  binary tree node
+# class TreeNode:
+#	def __init__(self, x):
+#		self.val = x
+#		self.left = None
+#		self.right = None
+
+class Solution:
+	# @param A : root node of tree
+	# @return a list of integers
+	def recoverTree(self, A):
+
+        if A is None:
+            return None
+
+        curr = A 
+        
+        first = None
+        second = None
+        prev = None
+
+        while curr:
+
+            if curr.left is None:
+
+                if prev and prev.val > curr.val:
+                    if first is None:
+                        first = prev
+                    second = curr
+                prev = curr
+                curr= curr.right
+
+            else:
+                pred = curr.left
+
+                while pred.right and pred.right != curr:
+                    pred = pred.right
+
+                if pred.right is None:
+                    pred.right = curr
+                    curr = curr.left
+                else:
+                    pred.right = None
+                    if prev and prev.val > curr.val:
+                        if first is None:
+                            first = prev
+                        second = curr
+                    prev = curr
+                    curr = curr.right
+
+        return sorted([first.val, second.val])
+
+class Solution:
+    def solve(self, A, B):
+
+        MOD = 10**9 + 7
+
+        stackA = []
+        stackB = []
+
+        def push_left(node, stack):
+            while node:
+                stack.append(node)
+                node = node.left
+
+        def get_next(stack):
+            if not stack:
+                return None
+
+            node = stack.pop()
+
+            push_left(node.right, stack)
+
+            return node
+
+        push_left(A, stackA)
+        push_left(B, stackB)
+
+        nodeA = get_next(stackA)
+        nodeB = get_next(stackB)
+
+        ans = 0
+
+        while nodeA is not None and nodeB is not None:
+
+            if nodeA.val == nodeB.val:
+
+                ans = (ans + nodeA.val) % MOD
+
+                nodeA = get_next(stackA)
+                nodeB = get_next(stackB)
+
+            elif nodeA.val < nodeB.val:
+
+                nodeA = get_next(stackA)
+
+            else:
+
+                nodeB = get_next(stackB)
+
+        return ans
